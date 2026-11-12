@@ -120,10 +120,9 @@
     "subcategoria": "sofas",
     "resumo": "Com baú e assentos retráteis, em seis tamanhos.",
     "descricao": "Sofá com baú e assentos retráteis, estrutura em eucalipto e revestimento em linho. Disponível em seis tamanhos, de 1,64 m a 2,72 m. Caixa zero: o sofá tem pouco volume atrás do encosto e ocupa menos espaço na sala.",
-    "preco": 4649,
+    "preco": 4139,
     "parcelas": {
-      "qtd": 18,
-      "valor": 299
+      "qtd": 18
     },
     "entrega": "encomenda",
     "imagens": [
@@ -164,7 +163,7 @@
           "2,50 m",
           "2,72 m"
         ],
-        "padrao": 2,
+        "padrao": 0,
         "precos": [
           4139,
           4480,
@@ -172,13 +171,21 @@
           4920,
           5339,
           5540
+        ],
+        "parcelas": [
+          null,
+          null,
+          299,
+          null,
+          null,
+          null
         ]
       }
     ],
     "nota_preco": "O preço muda conforme o tamanho escolhido.",
     "destaque": true,
     "ativo": true,
-    "atualizado_em": "2026-11-03"
+    "atualizado_em": "2026-11-12"
   },
   {
     "id": "SOF-VENUS",
@@ -413,10 +420,10 @@
     "subcategoria": "sofas",
     "resumo": "Retrátil, caixa zero, em três tamanhos. Pronta-entrega.",
     "descricao": "Sofá retrátil caixa zero com estrutura em eucalipto e revestimento em linho. Pronta-entrega nas cores cinza, cinza claro, bege e cinza escuro; outras cores e tecidos sob encomenda. Nas fotos: a versão de 2,10 m com chaise (cinza) e a de 1,90 m (bege). Caixa zero: o sofá tem pouco volume atrás do encosto e ocupa menos espaço na sala.",
-    "preco": 2890,
+    "preco": 2590,
     "parcelas": {
       "qtd": 18,
-      "valor": 189
+      "valor": 169
     },
     "entrega": "pronta",
     "imagens": [
@@ -460,7 +467,7 @@
           "2,10 m",
           "2,30 m"
         ],
-        "padrao": 1,
+        "padrao": 0,
         "precos": [
           2590,
           2890,
@@ -478,7 +485,7 @@
     "oferta": true,
     "prioridade": 10,
     "ativo": true,
-    "atualizado_em": "2026-11-06"
+    "atualizado_em": "2026-11-12"
   },
   {
     "id": "SOF-LONDRES",
@@ -520,12 +527,13 @@
           "Suede",
           "Bouclê",
           "Veludo"
-        ]
+        ],
+        "padrao": 2
       }
     ],
     "destaque": true,
     "ativo": true,
-    "atualizado_em": "2026-11-03"
+    "atualizado_em": "2026-11-12"
   },
   {
     "id": "SOF-NANTES",
@@ -720,12 +728,13 @@
           "Suede",
           "Bouclê",
           "Veludo"
-        ]
+        ],
+        "padrao": 3
       }
     ],
     "destaque": true,
     "ativo": true,
-    "atualizado_em": "2026-11-03"
+    "atualizado_em": "2026-11-12"
   },
   {
     "id": "PUF-NEW",

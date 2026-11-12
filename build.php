@@ -79,6 +79,16 @@ foreach (ler_json('produtos.json') as $p) {
             $avisos[] = "Produto {$p['slug']}: imagem {$img} não encontrada. Rode \"npm run imagens\".";
         }
     }
+    // A página do produto deve abrir com as opções do anúncio: o mesmo preço do card e o tecido da descrição
+    if (preco_vitrine($p)['valor'] !== (float) $p['preco']) {
+        $avisos[] = "Produto {$p['slug']}: o card mostra R$ " . preco(preco_vitrine($p)['valor']) . ", mas a página abre em R$ " . preco((float) $p['preco']) . ". Ajuste \"preco\" e o \"padrao\" do Tamanho.";
+    }
+    foreach ($p['opcoes'] ?? [] as $grupo) {
+        $marcado = $grupo['valores'][$grupo['padrao'] ?? 0];
+        if ($grupo['nome'] === 'Tecido' && !empty($p['materiais']) && in_array($p['materiais'][0], $grupo['valores'], true) && $marcado !== $p['materiais'][0]) {
+            $avisos[] = "Produto {$p['slug']}: a descrição diz {$p['materiais'][0]}, mas a página abre marcando {$marcado}. Ajuste o \"padrao\" do Tecido.";
+        }
+    }
     $produtos[] = $p;
 }
 // "prioridade" leva o produto para o começo de todas as listas (usort é estável: o resto mantém a ordem do JSON)
