@@ -204,7 +204,7 @@
   /* ---------- Galeria do produto ---------- */
   var principal = $('[data-galeria-principal]');
   if (principal) {
-    var video = $('[data-galeria-video]');
+    var videoAberto = function () { return $$('[data-galeria-video]').filter(function (v) { return !v.hidden; })[0]; };
     var nota = $('[data-galeria-nota]');
     var marcar = function (botao) {
       $$('[data-galeria-mini]').forEach(function (b) { b.removeAttribute('aria-current'); });
@@ -214,7 +214,10 @@
       botao.addEventListener('click', function () {
         if (botao.getAttribute('aria-current') === 'true') return;
         if (botao.hasAttribute('data-video')) {
+          var video = $('[data-galeria-video="' + botao.getAttribute('data-video') + '"]');
           if (!video) return;
+          var aberto = videoAberto();
+          if (aberto) { aberto.pause(); aberto.hidden = true; }
           video.hidden = false;
           principal.hidden = true;
           if (nota) nota.textContent = '';
@@ -229,9 +232,10 @@
           if (nota) nota.textContent = botao.getAttribute('data-nota') || '';
           marcar(botao);
         };
-        if (video && !video.hidden) {
-          video.pause();
-          video.hidden = true;
+        var emVideo = videoAberto();
+        if (emVideo) {
+          emVideo.pause();
+          emVideo.hidden = true;
           principal.hidden = false;
           trocar();
         } else if (BHD.animarGaleria) {
@@ -241,6 +245,27 @@
         }
       });
     });
+
+    // Galeria por tamanho: ao escolher outro tamanho, ficam só as fotos e o vídeo dele
+    var itensPorTamanho = $$('.galeria-miniaturas li[data-tamanhos]');
+    if (itensPorTamanho.length) {
+      $$('[data-variacao][data-preco]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          itensPorTamanho.forEach(function (li) { li.hidden = li.getAttribute('data-tamanhos').split('|').indexOf(radio.value) === -1; });
+          var visiveis = $$('.galeria-miniaturas li:not([hidden]) [data-galeria-mini]');
+          var atual = $('.galeria-miniaturas [aria-current="true"]');
+          if (atual && atual.closest('li').hidden && visiveis.length) {
+            var aberto = videoAberto();
+            if (aberto) { aberto.pause(); aberto.hidden = true; principal.hidden = false; }
+            visiveis[0].removeAttribute('aria-current');
+            atual.removeAttribute('aria-current');
+            visiveis[0].click();
+          }
+          var faixa = $('.galeria-miniaturas');
+          if (faixa) faixa.scrollLeft = 0;
+        });
+      });
+    }
   }
 
   /* ---------- Cenas do hero ---------- */

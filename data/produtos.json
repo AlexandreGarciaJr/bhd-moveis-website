@@ -419,7 +419,7 @@
     "categoria": "sala-de-estar",
     "subcategoria": "sofas",
     "resumo": "Retrátil, caixa zero, em três tamanhos. Pronta-entrega.",
-    "descricao": "Sofá retrátil caixa zero com estrutura em eucalipto e revestimento em linho. Pronta-entrega nas cores cinza, cinza claro, bege e cinza escuro; outras cores e tecidos sob encomenda. Nas fotos: a versão de 2,10 m com chaise (cinza) e a de 1,90 m (bege). Caixa zero: o sofá tem pouco volume atrás do encosto e ocupa menos espaço na sala.",
+    "descricao": "Sofá retrátil caixa zero com estrutura em eucalipto e revestimento em linho. Pronta-entrega nas cores cinza, cinza claro, bege e cinza escuro; outras cores e tecidos sob encomenda. As fotos mudam conforme o tamanho escolhido: 1,90 m (bege) ou 2,10 m com chaise (cinza). Caixa zero: o sofá tem pouco volume atrás do encosto e ocupa menos espaço na sala.",
     "preco": 2590,
     "parcelas": {
       "qtd": 18,
@@ -437,7 +437,8 @@
       "08-foto.jpg",
       "09-foto.jpg",
       "10-foto.jpg",
-      "11-foto.jpg"
+      "11-foto.jpg",
+      "12-foto.jpg"
     ],
     "video": "sofa-armani.mp4",
     "medidas": {
@@ -485,7 +486,42 @@
     "oferta": true,
     "prioridade": 10,
     "ativo": true,
-    "atualizado_em": "2026-11-12"
+    "atualizado_em": "2026-11-16",
+    "galeria_por_tamanho": {
+      "1,90 m": {
+        "imagens": [
+          "03-cenario.jpg",
+          "04-fundo-branco.jpg",
+          "09-foto.jpg",
+          "10-foto.jpg",
+          "11-foto.jpg",
+          "12-foto.jpg"
+        ],
+        "video": "sofa-armani-190.mp4"
+      },
+      "2,10 m": {
+        "imagens": [
+          "01-cenario.jpg",
+          "02-fundo-branco.jpg",
+          "05-foto.jpg",
+          "06-foto.jpg",
+          "07-foto.jpg",
+          "08-foto.jpg"
+        ],
+        "video": "sofa-armani.mp4"
+      },
+      "2,30 m": {
+        "imagens": [
+          "01-cenario.jpg",
+          "02-fundo-branco.jpg",
+          "05-foto.jpg",
+          "06-foto.jpg",
+          "07-foto.jpg",
+          "08-foto.jpg"
+        ],
+        "video": "sofa-armani.mp4"
+      }
+    }
   },
   {
     "id": "SOF-LONDRES",

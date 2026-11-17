@@ -230,6 +230,33 @@ function texto_parcela(array $p, ?float $valor = null): string
     return 'em até ' . $qtd . 'x no cartão';
 }
 
+/**
+ * Galeria por tamanho (opcional, campo "galeria_por_tamanho"): cada tamanho tem as próprias fotos e vídeo.
+ * Devolve os tamanhos em que cada foto/vídeo aparece; sem o campo, tudo aparece sempre.
+ */
+function tamanhos_da_midia(array $p, string $arquivo, string $tipo = 'imagens'): array
+{
+    $tamanhos = [];
+    foreach ($p['galeria_por_tamanho'] ?? [] as $tamanho => $g) {
+        if ($tipo === 'imagens' ? in_array($arquivo, $g['imagens'] ?? [], true) : ($g['video'] ?? '') === $arquivo) {
+            $tamanhos[] = $tamanho;
+        }
+    }
+    return $tamanhos;
+}
+
+/** Vídeos do produto: o "video" principal mais os de cada tamanho. */
+function videos_produto(array $p): array
+{
+    $videos = array_filter([$p['video'] ?? null]);
+    foreach ($p['galeria_por_tamanho'] ?? [] as $g) {
+        if (!empty($g['video'])) {
+            $videos[] = $g['video'];
+        }
+    }
+    return array_values(array_unique($videos));
+}
+
 /** Linha de valor da mensagem do pedido (null = tamanho sem preço informado). */
 function linha_valor(array $p, ?float $valor): string
 {

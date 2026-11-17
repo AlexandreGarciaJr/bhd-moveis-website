@@ -14,6 +14,15 @@ if ($opcoes) {
     $atributosPedido .= ' data-pedido data-numero="' . e($numero) . '" data-modelo="' . e(mensagem_pedido($p, $modelo, '{{valor}}')) . '"';
 }
 $precosTamanho = precos_tamanho($p);
+// galeria por tamanho: a página abre com as fotos do tamanho que já vem marcado
+$tamanhoInicial = escolhas_padrao($p)['Tamanho'] ?? null;
+$porTamanho = !empty($p['galeria_por_tamanho']) && $tamanhoInicial !== null;
+$visivel = fn(array $tamanhos) => !$porTamanho || !$tamanhos || in_array($tamanhoInicial, $tamanhos, true);
+$inicial = 0;
+foreach ($p['imagens'] as $i => $img) {
+    if ($visivel(tamanhos_da_midia($p, $img))) { $inicial = $i; break; }
+}
+$videos = videos_produto($p);
 $qtdParcelas = (int) ($p['parcelas']['qtd'] ?? $site['parcelas_max']);
 ?>
 <nav class="migalhas" aria-label="Você está em">
@@ -28,34 +37,36 @@ $qtdParcelas = (int) ($p['parcelas']['qtd'] ?? $site['parcelas_max']);
 <div class="produto" data-produto="<?= e($p['slug']) ?>">
   <div class="galeria" data-galeria>
     <div class="galeria-principal">
-      <?= imagem_produto($p, 0, ['prioridade' => true, 'sizes' => '(max-width: 900px) 100vw, 55vw', 'classe' => 'galeria-img', 'attrs' => ['data-galeria-principal' => '']]) ?>
+      <?= imagem_produto($p, $inicial, ['prioridade' => true, 'sizes' => '(max-width: 900px) 100vw, 55vw', 'classe' => 'galeria-img', 'attrs' => ['data-galeria-principal' => '']]) ?>
       <?php if (desconto($p)): ?><span class="selo selo-desconto">−<?= desconto($p) ?>%</span><?php endif; ?>
-      <span class="nota-ilustrativa" data-galeria-nota><?= e(nota_imagem($p['imagens'][0])) ?></span>
-      <?php if (!empty($p['video'])): ?>
-      <video class="galeria-video" data-galeria-video muted loop playsinline controls preload="none" hidden
-             poster="<?= e(asset('video/' . pathinfo($p['video'], PATHINFO_FILENAME) . '.jpg')) ?>">
-        <source src="<?= e(asset('video/' . $p['video'])) ?>" type="video/mp4">
+      <span class="nota-ilustrativa" data-galeria-nota><?= e(nota_imagem($p['imagens'][$inicial])) ?></span>
+      <?php foreach ($videos as $v => $arquivoVideo): ?>
+      <video class="galeria-video" data-galeria-video="<?= $v ?>" muted loop playsinline controls preload="none" hidden
+             poster="<?= e(asset('video/' . pathinfo($arquivoVideo, PATHINFO_FILENAME) . '.jpg')) ?>">
+        <source src="<?= e(asset('video/' . $arquivoVideo)) ?>" type="video/mp4">
       </video>
-      <?php endif; ?>
+      <?php endforeach; ?>
     </div>
-    <?php if (count($p['imagens']) > 1 || !empty($p['video'])): ?>
+    <?php if (count($p['imagens']) > 1 || $videos): ?>
     <ul class="galeria-miniaturas" aria-label="Outras fotos e vídeo">
       <?php foreach ($p['imagens'] as $i => $img):
-        $base = 'produtos/' . $p['slug'] . '/' . pathinfo($img, PATHINFO_FILENAME); ?>
-      <li>
-        <button type="button" data-galeria-mini data-nota="<?= e(nota_imagem($img)) ?>" data-src="<?= e(asset('img/' . $base . '-1440.webp')) ?>" data-srcset="<?= e(asset('img/' . $base . '-960.webp')) ?> 960w, <?= e(asset('img/' . $base . '-1440.webp')) ?> 1440w"<?= $i === 0 ? ' aria-current="true"' : '' ?> aria-label="Ver foto <?= $i + 1 ?>">
+        $base = 'produtos/' . $p['slug'] . '/' . pathinfo($img, PATHINFO_FILENAME);
+        $tamanhosFoto = $porTamanho ? tamanhos_da_midia($p, $img) : []; ?>
+      <li<?= $tamanhosFoto ? ' data-tamanhos="' . e(implode('|', $tamanhosFoto)) . '"' : '' ?><?= $visivel($tamanhosFoto) ? '' : ' hidden' ?>>
+        <button type="button" data-galeria-mini data-nota="<?= e(nota_imagem($img)) ?>" data-src="<?= e(asset('img/' . $base . '-1440.webp')) ?>" data-srcset="<?= e(asset('img/' . $base . '-960.webp')) ?> 960w, <?= e(asset('img/' . $base . '-1440.webp')) ?> 1440w"<?= $i === $inicial ? ' aria-current="true"' : '' ?> aria-label="Ver foto <?= $i + 1 ?>">
           <?= imagem_produto($p, $i, ['sizes' => '96px', 'alt' => '']) ?>
         </button>
       </li>
       <?php endforeach; ?>
-      <?php if (!empty($p['video'])): ?>
-      <li>
-        <button type="button" class="galeria-mini-video" data-galeria-mini data-video aria-label="Ver vídeo do produto">
-          <img src="<?= e(asset('video/' . pathinfo($p['video'], PATHINFO_FILENAME) . '.jpg')) ?>" alt="" loading="lazy" width="96" height="72">
+      <?php foreach ($videos as $v => $arquivoVideo):
+        $tamanhosVideo = $porTamanho ? tamanhos_da_midia($p, $arquivoVideo, 'video') : []; ?>
+      <li<?= $tamanhosVideo ? ' data-tamanhos="' . e(implode('|', $tamanhosVideo)) . '"' : '' ?><?= $visivel($tamanhosVideo) ? '' : ' hidden' ?>>
+        <button type="button" class="galeria-mini-video" data-galeria-mini data-video="<?= $v ?>" aria-label="Ver vídeo do produto">
+          <img src="<?= e(asset('video/' . pathinfo($arquivoVideo, PATHINFO_FILENAME) . '.jpg')) ?>" alt="" loading="lazy" width="96" height="72">
           <span aria-hidden="true"><?= icone('seta') ?></span>
         </button>
       </li>
-      <?php endif; ?>
+      <?php endforeach; ?>
     </ul>
     <?php endif; ?>
   </div>
