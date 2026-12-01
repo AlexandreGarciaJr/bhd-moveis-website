@@ -85,8 +85,8 @@ Outros comandos:
 
 ```bash
 npm run imagens            # converte as fotos de imagens-originais/ em WebP
-php build.php              # gera o site em dist/ (preview, sem indexação)
-php build.php --producao   # gera para o domínio final (indexável)
+php build.php              # gera o site em dist/ para o domínio final (indexável): é o que vai para a HostGator
+php build.php --preview    # gera uma prévia que o Google não indexa (GitHub Pages, testes)
 php build.php --base=nome  # gera para uma subpasta (ex.: GitHub Pages)
 ```
 
@@ -136,7 +136,7 @@ imagens-originais/  fotos em alta (fora do git)
 
 **Preview (GitHub Pages):** a cada `git push` na branch `main`, o workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) instala o PHP, gera o site para a subpasta do repositório e publica. O preview sai com `noindex`.
 
-**Produção (HostGator):** rode `php build.php --producao` e envie **o conteúdo** de `dist/` (não a pasta) para o `public_html/`. Confira se o arquivo oculto `.htaccess` também subiu.
+**Produção (HostGator):** rode `php build.php` (produção é o padrão) e envie **o conteúdo** de `dist/` (não a pasta) para o `public_html/`. Confira se o arquivo oculto `.htaccess` também subiu.
 
 ## Créditos
 

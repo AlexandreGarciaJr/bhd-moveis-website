@@ -6,7 +6,7 @@
   "scripts": {
     "imagens": "node tools/otimizar-imagens.mjs",
     "build": "php build.php",
-    "dev": "php build.php && php -S localhost:8080 -t dist",
+    "dev": "php build.php --preview && php -S localhost:8080 -t dist",
     "preview": "php -S localhost:8080 -t dist"
   },
   "devDependencies": {

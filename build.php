@@ -5,8 +5,8 @@
  * Lê os dados em data/*.json, aplica os templates PHP e gera HTML estático em dist/.
  * O conteúdo de dist/ pode ser publicado em qualquer hospedagem (HostGator, Netlify, Cloudflare Pages...).
  *
- *   php build.php              → preview (noindex, conforme data/site.json)
- *   php build.php --producao   → produção (indexável, sitemap liberado)
+ *   php build.php              → produção (indexável, sitemap liberado): é o que vai para a HostGator
+ *   php build.php --preview    → preview (noindex e robots bloqueado: GitHub Pages e testes)
  *   php build.php --base=/bhd/ → publica em subpasta
  *   php build.php --url=https://exemplo.com → domínio dos links absolutos (mensagem do pedido, Open Graph)
  */
@@ -19,7 +19,7 @@ const DIST = RAIZ . '/dist';
 require RAIZ . '/templates/funcoes.php';
 
 $inicio = microtime(true);
-$opcoes = getopt('', ['producao', 'base:', 'url:']);
+$opcoes = getopt('', ['producao', 'preview', 'base:', 'url:']);
 
 /* ---------- 1. Dados ---------- */
 
@@ -35,9 +35,8 @@ function ler_json(string $arquivo): array
 }
 
 $site = ler_json('site.json');
-if (isset($opcoes['producao'])) {
-    $site['ambiente'] = 'producao';
-}
+// Produção é o padrão: o preview bloqueia o Google e já foi publicado por engano. --producao continua aceito.
+$site['ambiente'] = isset($opcoes['preview']) ? 'preview' : 'producao';
 if (isset($opcoes['base'])) {
     $site['caminho_base'] = '/' . trim($opcoes['base'], '/') . '/';
 }

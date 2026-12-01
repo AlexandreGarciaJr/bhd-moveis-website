@@ -120,7 +120,7 @@ $destaques = array_slice(array_values(array_filter($produtos, fn($p) => !empty($
     <li>
       <?= icone('sacola') ?>
       <h3>Vendas no WhatsApp</h3>
-      <p>Escolheu o móvel? Clique em "Pedir pelo WhatsApp" e a mensagem do pedido já abre pronta. É só enviar.</p>
+      <p>Escolheu o móvel? Clique em "Pedir pelo WhatsApp" e a mensagem já abre com o móvel escolhido. É só enviar.</p>
       <a href="<?= e(url('/ofertas/')) ?>"><?= rolar('Ver produtos') ?><?= icone('seta') ?></a>
     </li>
   </ul>

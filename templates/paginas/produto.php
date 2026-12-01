@@ -100,7 +100,7 @@ $qtdParcelas = (int) ($p['parcelas']['qtd'] ?? $site['parcelas_max']);
 
     <div class="produto-compra">
       <a class="btn btn-primario btn-grande btn-largo" <?= $atributosPedido ?> data-local="produto"><?= icone('whatsapp') ?>Pedir pelo WhatsApp</a>
-      <p class="produto-aviso">A mensagem do pedido já abre pronta na conversa, é só enviar. Preço atualizado em <?= e(data_br($p['atualizado_em'] ?? date('Y-m-d'))) ?>.</p>
+      <p class="produto-aviso">A mensagem já abre pronta na conversa com o móvel e as opções escolhidas, é só enviar. Preço atualizado em <?= e(data_br($p['atualizado_em'] ?? date('Y-m-d'))) ?>.</p>
     </div>
 
     <div class="produto-lojas">

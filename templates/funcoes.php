@@ -173,7 +173,7 @@ function imagem_produto(array $p, int $indice = 0, array $opc = []): string
  */
 function mensagem_pedido(array $p, array $escolhas = [], ?string $linhaValor = null): string
 {
-    $linhas = ['Olá! Quero fazer um pedido pelo site da BHD Móveis:', '', '*' . $p['nome'] . '*'];
+    $linhas = ['Olá! Vi este móvel no site da BHD Móveis e quero saber mais:', '', '*' . $p['nome'] . '*'];
     foreach ($escolhas as $nome => $valor) {
         $linhas[] = $nome . ': ' . $valor;
     }
@@ -189,7 +189,7 @@ function mensagem_pedido(array $p, array $escolhas = [], ?string $linhaValor = n
         $linhas[] = $p['perguntar'];
     }
     $linhas[] = '';
-    $linhas[] = 'Pode confirmar o pedido e o prazo de entrega?';
+    $linhas[] = 'Pode me passar mais informações e o prazo de entrega?';
     return implode("\n", $linhas);
 }
 
@@ -210,7 +210,7 @@ function pedido_whatsapp(array $p, ?array $escolhas = null): string
 }
 
 /**
- * "ou 18x de R$ 189,00" (valor informado pela loja) ou "em até 18x no cartão".
+ * "ou 18x de R$ 189,00" (valor informado pela loja) ou "ou até 18x no cartão".
  * Outro tamanho usa a parcela do grupo Tamanho, se houver; senão mostra só a quantidade.
  */
 function texto_parcela(array $p, ?float $valor = null): string
@@ -227,7 +227,7 @@ function texto_parcela(array $p, ?float $valor = null): string
     if ($parcela) {
         return 'ou ' . $qtd . 'x de R$ ' . number_format((float) $parcela, 2, ',', '.');
     }
-    return 'em até ' . $qtd . 'x no cartão';
+    return 'ou até ' . $qtd . 'x no cartão';
 }
 
 /**

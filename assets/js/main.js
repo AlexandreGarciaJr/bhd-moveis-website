@@ -166,7 +166,7 @@
     if (tamanho && tamanho.getAttribute('data-parcela')) return tamanho.getAttribute('data-parcela');
     var base = parseFloat(caixaPreco.getAttribute('data-preco-base'));
     if (valor === base) return caixaPreco.getAttribute('data-parcela-base');
-    return 'em até ' + caixaPreco.getAttribute('data-parcelas') + 'x no cartão';
+    return 'ou até ' + caixaPreco.getAttribute('data-parcelas') + 'x no cartão';
   }
 
   function atualizarPreco(valor) {

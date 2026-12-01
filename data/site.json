@@ -3,7 +3,7 @@
   "nome_completo": "BHD Móveis & Planejados",
   "url": "https://bhdmoveis.com.br",
   "caminho_base": "/",
-  "ambiente": "preview",
+  "ambiente": "producao",
   "demo": false,
   "idioma": "pt-BR",
   "descricao": "Sofás, poltronas, puffs e mesas com preço de outlet e até 18x. Peça pelo WhatsApp ou visite nossas lojas na Raposo Tavares, Grande São Paulo.",
@@ -141,7 +141,7 @@
   "faq": [
     {
       "pergunta": "Como eu compro?",
-      "resposta": "As vendas são feitas pelo WhatsApp. Escolha o produto, clique em \"Pedir pelo WhatsApp\" e a mensagem do pedido já vai pronta para a gente. Se preferir, visite uma das nossas lojas na Raposo Tavares."
+      "resposta": "As vendas são feitas pelo WhatsApp. Escolha o produto, clique em \"Pedir pelo WhatsApp\" e a mensagem já vai pronta com o móvel escolhido. Se preferir, visite uma das nossas lojas na Raposo Tavares."
     },
     {
       "pergunta": "Em quanto tempo o móvel chega?",
