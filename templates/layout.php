@@ -44,6 +44,8 @@ $config = [
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" href="<?= e(url('assets/img/marca/favicon.svg')) ?>" type="image/svg+xml">
+<link rel="icon" href="<?= e(url('assets/img/marca/favicon-96.png')) ?>" sizes="96x96" type="image/png">
+<link rel="icon" href="<?= e(url('assets/img/marca/favicon-48.png')) ?>" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="<?= e(url('assets/img/marca/apple-touch-icon.png')) ?>">
 <link rel="manifest" href="<?= e(url('site.webmanifest')) ?>">
 
