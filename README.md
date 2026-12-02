@@ -120,6 +120,10 @@ imagens-originais/  fotos em alta (fora do git)
 
 **Preço por tamanho:** no grupo `Tamanho` de `opcoes`, a lista `precos` (na mesma ordem de `valores`) faz a etiqueta mudar quando a pessoa escolhe o tamanho; `null` ou sem `precos` = "sob consulta". O tamanho `padrao` usa o `preco` do produto. A lista `parcelas` (opcional, mesma ordem) dá o valor da parcela de cada tamanho. Os cards mostram "a partir de" quando há vários preços ou quando o preço é do menor tamanho.
 
+**Preço por versão:** a lista `precos` funciona em qualquer opção, não só em Tamanho (ex.: `"nome": "Versão"` com "Peça do mostruário" e "Nova, sob encomenda"). O primeiro grupo com `precos` é o que muda o preço. `"preco_card_padrao": true` mostra no card o preço da opção padrão em vez de "a partir de" (ex.: Mesa Natália, cujas fotos são do conjunto).
+
+**Prazo:** `"entrega"` pode ser `"pronta"` (48h), `"encomenda"` (até 30 dias úteis) ou `"unica"` (última peça, modelo fora de linha: ganha o selo "Última peça").
+
 **Categorias:** ficam em `data/categorias.json`, cada uma com suas `subcategorias` (ex.: Sala de Estar → Sofás, Painéis, Racks) e uma `capa` apontando para a foto de um produto. Menu, rodapé e páginas são gerados sozinhos; subcategoria sem produto ativo não aparece.
 
 **Cenas do topo da home:** em `data/site.json` → `hero.cenas`. Cada cena tem o `produto` (slug), a `imagem`, o `foco` da foto, a posição da `ancora` (o ponto branco, em % da foto) e da `etiqueta`. O tempo de cada cena é `segundos_por_cena`.

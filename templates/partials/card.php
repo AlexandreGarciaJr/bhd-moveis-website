@@ -17,6 +17,7 @@ $tamanhos = $sizes ?? '(max-width: 760px) 75vw, (max-width: 1200px) 33vw, 25vw';
       <?php endif; ?>
       <?php if ($d): ?><span class="selo selo-desconto">−<?= $d ?>%</span><?php endif; ?>
       <?php if (!$d && !empty($p['oferta'])): ?><span class="selo selo-desconto">Oferta</span><?php endif; ?>
+      <?php if (peca_unica($p)): ?><span class="selo selo-desconto">Última peça</span><?php endif; ?>
       <?php if (pronta_entrega($p)): ?><span class="selo selo-pronta"><i></i>Pronta-entrega</span><?php endif; ?>
       <?php partial('etiqueta', ['p' => $p, 'tamanho' => 'p']); ?>
     </div>

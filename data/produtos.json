@@ -900,5 +900,633 @@
     "destaque": true,
     "ativo": true,
     "atualizado_em": "2026-11-03"
+  },
+  {
+    "id": "SOF-MORALES",
+    "slug": "sofa-morales",
+    "nome": "Sofá Morales",
+    "categoria": "sala-de-estar",
+    "subcategoria": "sofas",
+    "resumo": "Retrátil e reclinável, com porta-copos.",
+    "descricao": "Sofá retrátil e reclinável com porta-copos nos braços, estrutura em eucalipto, espuma D23 e revestimento em linho. Disponível em seis tamanhos, de 2,00 m a 2,94 m.",
+    "preco": 3690,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 369
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg"
+    ],
+    "video": "sofa-morales.mp4",
+    "medidas": {
+      "largura": "2,00 m a 2,94 m",
+      "profundidade": "1,06 m a 1,57 m",
+      "altura": "1,09 m"
+    },
+    "materiais": [
+      "Linho",
+      "Estrutura em eucalipto",
+      "Espuma D23"
+    ],
+    "opcoes": [
+      {
+        "nome": "Tecido",
+        "valores": [
+          "Linho",
+          "Suede",
+          "Bouclê",
+          "Veludo"
+        ],
+        "padrao": 0
+      },
+      {
+        "nome": "Tamanho",
+        "valores": [
+          "2,00 m",
+          "2,14 m",
+          "2,34 m",
+          "2,54 m",
+          "2,74 m",
+          "2,94 m"
+        ],
+        "padrao": 0,
+        "precos": [
+          3690,
+          3799,
+          3899,
+          3999,
+          4190,
+          4290
+        ],
+        "parcelas": [
+          369,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    ],
+    "nota_preco": "O preço muda conforme o tamanho escolhido.",
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "SOF-MALIBU",
+    "slug": "sofa-malibu",
+    "nome": "Sofá Malibu",
+    "categoria": "sala-de-estar",
+    "subcategoria": "sofas",
+    "resumo": "Sofá living com chaise e pés de ferro.",
+    "descricao": "Sofá living com chaise, pés de ferro, estrutura em eucalipto, espuma soft e revestimento em linho. O preço exibido é da composição de 2,40 m das fotos.",
+    "preco": 9638,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 963.8
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg",
+      "07-foto.jpg"
+    ],
+    "video": "sofa-malibu.mp4",
+    "medidas": {
+      "largura": "2,40 m",
+      "profundidade": "1,00 m a 1,40 m",
+      "altura": "0,92 m"
+    },
+    "materiais": [
+      "Linho",
+      "Estrutura em eucalipto",
+      "Espuma soft",
+      "Pés de ferro"
+    ],
+    "opcoes": [
+      {
+        "nome": "Tecido",
+        "valores": [
+          "Linho",
+          "Suede",
+          "Bouclê",
+          "Veludo"
+        ],
+        "padrao": 0
+      }
+    ],
+    "nota_preco": "Valor à vista da composição de 2,40 m com chaise. Outras composições e módulos avulsos: consulte pelo WhatsApp.",
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "SOF-MARTINO",
+    "slug": "sofa-martino",
+    "nome": "Sofá Martino",
+    "categoria": "sala-de-estar",
+    "subcategoria": "sofas",
+    "resumo": "Retrátil e reclinável, em veludo.",
+    "descricao": "Sofá retrátil e reclinável com estrutura em eucalipto, espuma D23 e revestimento em veludo. As fotos mostram a versão de 2,50 m (3 módulos) na cor rosa.",
+    "preco": 3690,
+    "parcelas": {
+      "qtd": 12
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg",
+      "07-foto.jpg"
+    ],
+    "video": "sofa-martino.mp4",
+    "medidas": {
+      "largura": "2,00 m a 2,90 m",
+      "profundidade": "1,10 m a 1,60 m",
+      "altura": "1,06 m"
+    },
+    "materiais": [
+      "Veludo",
+      "Estrutura em eucalipto",
+      "Espuma D23"
+    ],
+    "opcoes": [
+      {
+        "nome": "Tecido",
+        "valores": [
+          "Linho",
+          "Suede",
+          "Bouclê",
+          "Veludo"
+        ],
+        "padrao": 3
+      },
+      {
+        "nome": "Tamanho",
+        "valores": [
+          "2,00 m",
+          "2,10 m",
+          "2,30 m",
+          "2,50 m",
+          "2,70 m",
+          "2,90 m"
+        ],
+        "padrao": 0,
+        "precos": [
+          3690,
+          3790,
+          3890,
+          3990,
+          4190,
+          4290
+        ],
+        "parcelas": [
+          null,
+          null,
+          null,
+          399,
+          null,
+          null
+        ]
+      }
+    ],
+    "nota_preco": "O preço muda conforme o tamanho escolhido.",
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "SOF-SIBERIAN",
+    "slug": "sofa-siberian",
+    "nome": "Sofá Siberian",
+    "categoria": "sala-de-estar",
+    "subcategoria": "sofas",
+    "resumo": "Sofá living com braços reclináveis. Última peça.",
+    "descricao": "Sofá living de 2,50 m com braços reclináveis, estrutura em eucalipto e revestimento em linho. Peça única: é a última unidade, o modelo saiu de linha.",
+    "preco": 4980,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 498
+    },
+    "entrega": "unica",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg",
+      "07-foto.jpg"
+    ],
+    "video": "sofa-siberian.mp4",
+    "medidas": {
+      "largura": "2,50 m"
+    },
+    "materiais": [
+      "Linho",
+      "Estrutura em eucalipto"
+    ],
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "SOF-BRAGANCA",
+    "slug": "sofa-braganca",
+    "nome": "Sofá Bragança",
+    "categoria": "sala-de-estar",
+    "subcategoria": "sofas",
+    "resumo": "Retrátil e reclinável, em suede.",
+    "descricao": "Sofá retrátil e reclinável de 3 lugares, com encosto capitonê, estrutura em eucalipto, espuma D23 e revestimento em suede.",
+    "preco": 3980,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 398
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg"
+    ],
+    "video": "sofa-braganca.mp4",
+    "medidas": {
+      "largura": "2,55 m",
+      "profundidade": "1,02 m a 1,39 m",
+      "altura": "0,99 m"
+    },
+    "materiais": [
+      "Suede",
+      "Estrutura em eucalipto",
+      "Espuma D23"
+    ],
+    "opcoes": [
+      {
+        "nome": "Versão",
+        "valores": [
+          "Peça do mostruário (suede marrom)",
+          "Nova, sob encomenda"
+        ],
+        "padrao": 0,
+        "precos": [
+          3980,
+          4990
+        ],
+        "parcelas": [
+          398,
+          499
+        ]
+      },
+      {
+        "nome": "Tecido",
+        "valores": [
+          "Linho",
+          "Suede",
+          "Bouclê",
+          "Veludo"
+        ],
+        "padrao": 1
+      }
+    ],
+    "nota_preco": "O preço muda conforme a versão: a peça do mostruário ou uma nova, sob encomenda. Outros tamanhos: consulte pelo WhatsApp.",
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "POL-GIRATORIA",
+    "slug": "poltrona-giratoria",
+    "nome": "Poltrona Giratória",
+    "categoria": "sala-de-estar",
+    "subcategoria": "poltronas",
+    "resumo": "Giratória, formato concha, em bouclê.",
+    "descricao": "Poltrona giratória em formato concha, com estrutura em eucalipto, espuma soft e revestimento em bouclê off-white. A peça do mostruário acompanha a almofada; nova, sai sob encomenda no tecido escolhido.",
+    "preco": 2450,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 245
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg"
+    ],
+    "video": "poltrona-giratoria.mp4",
+    "medidas": {
+      "largura": "0,96 m",
+      "profundidade": "0,93 m",
+      "altura": "0,73 m"
+    },
+    "materiais": [
+      "Bouclê",
+      "Estrutura em eucalipto",
+      "Espuma soft"
+    ],
+    "opcoes": [
+      {
+        "nome": "Versão",
+        "valores": [
+          "Peça do mostruário (bouclê off-white)",
+          "Nova, sob encomenda"
+        ],
+        "padrao": 0,
+        "precos": [
+          2450,
+          2690
+        ],
+        "parcelas": [
+          245,
+          269
+        ]
+      },
+      {
+        "nome": "Tecido",
+        "valores": [
+          "Linho",
+          "Suede",
+          "Bouclê",
+          "Veludo"
+        ],
+        "padrao": 2
+      }
+    ],
+    "nota_preco": "O preço muda conforme a versão: a peça do mostruário ou uma nova, sob encomenda.",
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "POL-COSTA",
+    "slug": "poltrona-costa",
+    "nome": "Poltrona Costa",
+    "categoria": "sala-de-estar",
+    "subcategoria": "poltronas",
+    "resumo": "Pés e braços em madeira maciça.",
+    "descricao": "Poltrona com pés e braços em madeira maciça e estofado em bouclê.",
+    "preco": 1790,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 179
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg"
+    ],
+    "video": "poltrona-costa.mp4",
+    "medidas": {
+      "largura": "0,67 m",
+      "profundidade": "0,65 m",
+      "altura": "0,84 m"
+    },
+    "materiais": [
+      "Bouclê",
+      "Pés e braços em madeira maciça"
+    ],
+    "opcoes": [
+      {
+        "nome": "Tecido",
+        "valores": [
+          "Linho",
+          "Suede",
+          "Bouclê",
+          "Veludo"
+        ],
+        "padrao": 2
+      }
+    ],
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "CAD-CITY",
+    "slug": "cadeira-city",
+    "nome": "Cadeira City",
+    "categoria": "sala-de-jantar",
+    "subcategoria": "cadeiras",
+    "resumo": "Estofada em linho, pés em madeira. Preço por unidade.",
+    "descricao": "Cadeira de jantar estofada em linho, com estrutura em eucalipto. O preço é por cadeira.",
+    "preco": 769,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 76.9
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg"
+    ],
+    "video": "cadeira-city.mp4",
+    "medidas": {
+      "largura": "0,47 m",
+      "profundidade": "0,45 m",
+      "altura": "0,90 m"
+    },
+    "materiais": [
+      "Linho",
+      "Estrutura em eucalipto"
+    ],
+    "opcoes": [
+      {
+        "nome": "Versão",
+        "valores": [
+          "Peça do mostruário",
+          "Nova, sob encomenda"
+        ],
+        "padrao": 0,
+        "precos": [
+          769,
+          899
+        ],
+        "parcelas": [
+          76.9,
+          null
+        ]
+      },
+      {
+        "nome": "Tecido",
+        "valores": [
+          "Linho",
+          "Suede",
+          "Bouclê",
+          "Veludo"
+        ],
+        "padrao": 0
+      }
+    ],
+    "nota_preco": "Preço por cadeira. A mesa da última foto não está incluída.",
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "MES-OPALA",
+    "slug": "mesa-opala",
+    "nome": "Mesa Opala",
+    "categoria": "sala-de-jantar",
+    "subcategoria": "mesas",
+    "resumo": "Mesa de jantar em seis combinações de cor.",
+    "descricao": "Mesa de jantar retangular disponível em três tamanhos, com tampo e base nas cores mel, imbuia, off white, off white com amadeirado, preto e preto com amadeirado.",
+    "preco": 2780,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 278
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg"
+    ],
+    "video": "mesa-opala.mp4",
+    "medidas": {
+      "largura": "1,80 m a 2,50 m",
+      "profundidade": "0,90 m a 1,10 m",
+      "altura": "0,78 m"
+    },
+    "materiais": [
+      "Tampo e base nas cores da tabela"
+    ],
+    "opcoes": [
+      {
+        "nome": "Cor",
+        "valores": [
+          "Off white com amadeirado",
+          "Off white",
+          "Mel",
+          "Imbuia",
+          "Preto",
+          "Preto com amadeirado"
+        ]
+      },
+      {
+        "nome": "Tamanho",
+        "valores": [
+          "1,80 x 0,90 m",
+          "2,20 x 1,10 m",
+          "2,50 x 1,10 m"
+        ],
+        "padrao": 0,
+        "precos": [
+          2780,
+          3580,
+          3880
+        ],
+        "parcelas": [
+          278,
+          null,
+          null
+        ]
+      }
+    ],
+    "nota_preco": "O preço muda conforme o tamanho escolhido.",
+    "observacao": "As cadeiras das fotos são vendidas separadamente. Consulte o valor pelo WhatsApp.",
+    "perguntar": "Também quero saber o valor das cadeiras das fotos.",
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
+  },
+  {
+    "id": "MES-NATALIA",
+    "slug": "mesa-natalia",
+    "nome": "Mesa Natália com poltronas",
+    "categoria": "sala-de-jantar",
+    "subcategoria": "mesas",
+    "resumo": "Tampo de madeira com 4 poltronas concha.",
+    "descricao": "Mesa de jantar com tampo de madeira e base cilíndrica, acompanhada de 4 poltronas em formato concha. Também vendida só a mesa, em três tamanhos.",
+    "preco": 2990,
+    "preco_anterior": 3590,
+    "preco_card_padrao": true,
+    "parcelas": {
+      "qtd": 12,
+      "valor": 299
+    },
+    "entrega": "encomenda",
+    "imagens": [
+      "01-cenario.jpg",
+      "02-fundo-branco.jpg",
+      "03-foto.jpg",
+      "04-foto.jpg",
+      "05-foto.jpg",
+      "06-foto.jpg"
+    ],
+    "video": "mesa-natalia.mp4",
+    "medidas": {
+      "largura": "1,35 m",
+      "profundidade": "0,90 m",
+      "altura": "1,00 m"
+    },
+    "materiais": [
+      "Tampo de madeira",
+      "Poltronas estofadas com pés de madeira"
+    ],
+    "opcoes": [
+      {
+        "nome": "Versão",
+        "valores": [
+          "Mesa 1,35 x 0,90 m com 4 poltronas",
+          "Só a mesa 1,35 x 0,90 m",
+          "Só a mesa 1,60 x 0,90 m",
+          "Só a mesa 1,80 x 1,10 m"
+        ],
+        "padrao": 0,
+        "precos": [
+          2990,
+          1890,
+          2390,
+          2790
+        ],
+        "parcelas": [
+          299,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "nome": "Cor",
+        "valores": [
+          "Mel",
+          "Off white"
+        ]
+      }
+    ],
+    "nota_preco": "O preço muda conforme a versão: o conjunto das fotos ou só a mesa.",
+    "destaque": true,
+    "ativo": true,
+    "atualizado_em": "2026-12-02"
   }
 ]

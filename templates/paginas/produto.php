@@ -80,6 +80,8 @@ $qtdParcelas = (int) ($p['parcelas']['qtd'] ?? $site['parcelas_max']);
       <?php partial('etiqueta', ['p' => $p, 'tamanho' => 'g']); ?>
       <?php if (pronta_entrega($p)): ?>
       <p class="produto-status"><?= icone('check') ?>Pronta-entrega em até 48h na Grande São Paulo</p>
+      <?php elseif (peca_unica($p)): ?>
+      <p class="produto-status"><?= icone('check') ?>Peça única: última unidade, modelo fora de linha. Consulte a entrega pelo WhatsApp.</p>
       <?php else: ?>
       <p class="produto-status produto-status-encomenda"><?= icone('relogio') ?>Sob encomenda: entrega em até 30 dias úteis. Veja o mostruário na loja.</p>
       <?php endif; ?>
@@ -92,7 +94,7 @@ $qtdParcelas = (int) ($p['parcelas']['qtd'] ?? $site['parcelas_max']);
       <legend><?= e($grupo['nome']) ?>:</legend>
       <div class="variacoes-lista">
         <?php foreach ($grupo['valores'] as $i => $v): ?>
-        <label class="variacao"><input type="radio" name="opcao-<?= $g ?>" value="<?= e($v) ?>" data-variacao="<?= $g ?>"<?= $grupo['nome'] === 'Tamanho' ? ' data-preco="' . ($precosTamanho[$i] ?? '') . '" data-parcela="' . ($precosTamanho[$i] === null ? '' : e(texto_parcela($p, $precosTamanho[$i]))) . '"' : '' ?><?= $i === ($grupo['padrao'] ?? 0) ? ' checked' : '' ?>><span><?= e($v) ?></span></label>
+        <label class="variacao"><input type="radio" name="opcao-<?= $g ?>" value="<?= e($v) ?>" data-variacao="<?= $g ?>"<?= $grupo['nome'] === (grupo_tamanho($p)['nome'] ?? null) ? ' data-preco="' . ($precosTamanho[$i] ?? '') . '" data-parcela="' . ($precosTamanho[$i] === null ? '' : e(texto_parcela($p, $precosTamanho[$i]))) . '"' : '' ?><?= $i === ($grupo['padrao'] ?? 0) ? ' checked' : '' ?>><span><?= e($v) ?></span></label>
         <?php endforeach; ?>
       </div>
     </fieldset>

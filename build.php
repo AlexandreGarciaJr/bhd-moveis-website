@@ -244,7 +244,7 @@ foreach ($produtos as $p) {
             'image' => array_map(fn($i) => url_abs('assets/img/produtos/' . $p['slug'] . '/' . pathinfo($i, PATHINFO_FILENAME) . '-1440.webp'), $p['imagens']),
             'brand' => ['@type' => 'Brand', 'name' => $site['nome']],
             'offers' => ['@type' => 'Offer', 'priceCurrency' => 'BRL', 'price' => $p['preco'], 'url' => url_abs($p['url']),
-                'availability' => pronta_entrega($p) ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
+                'availability' => pronta_entrega($p) ? 'https://schema.org/InStock' : (peca_unica($p) ? 'https://schema.org/LimitedAvailability' : 'https://schema.org/PreOrder'),
                 'priceValidUntil' => date('Y-m-d', strtotime(($p['atualizado_em'] ?? date('Y-m-d')) . ' +90 days')),
                 'itemCondition' => 'https://schema.org/NewCondition',
                 'seller' => ['@type' => 'Organization', 'name' => $site['nome_completo']]],

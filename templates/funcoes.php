@@ -179,7 +179,7 @@ function mensagem_pedido(array $p, array $escolhas = [], ?string $linhaValor = n
     }
     if ($linhaValor === null) {
         $tamanho = grupo_tamanho($p);
-        $indice = $tamanho ? array_search($escolhas['Tamanho'] ?? null, $tamanho['valores'], true) : false;
+        $indice = $tamanho ? array_search($escolhas[$tamanho['nome']] ?? null, $tamanho['valores'], true) : false;
         $linhaValor = linha_valor($p, $indice === false ? (float) $p['preco'] : precos_tamanho($p)[$indice]);
     }
     $linhas[] = $linhaValor;
@@ -265,8 +265,17 @@ function linha_valor(array $p, ?float $valor): string
         : 'Valor à vista: R$ ' . preco($valor) . ' (' . texto_parcela($p, $valor) . ')';
 }
 
+/**
+ * Grupo de opções que muda o preço: o primeiro que tem "precos" (Tamanho, Versão...);
+ * sem nenhum, o grupo "Tamanho" (preço só do tamanho padrão, os outros sob consulta).
+ */
 function grupo_tamanho(array $p): ?array
 {
+    foreach ($p['opcoes'] ?? [] as $g) {
+        if (!empty($g['precos'])) {
+            return $g;
+        }
+    }
     foreach ($p['opcoes'] ?? [] as $g) {
         if ($g['nome'] === 'Tamanho') {
             return $g;
@@ -275,7 +284,7 @@ function grupo_tamanho(array $p): ?array
     return null;
 }
 
-/** Preço de cada tamanho, na ordem das opções. O tamanho padrão usa o preço principal; null = sob consulta. */
+/** Preço de cada opção do grupo de preço, na ordem das opções. A opção padrão usa o preço principal; null = sob consulta. */
 function precos_tamanho(array $p): array
 {
     $g = grupo_tamanho($p);
@@ -292,15 +301,19 @@ function precos_tamanho(array $p): array
 /**
  * Preço dos cards e do hero: ['valor' => 2790.0, 'a_partir' => true].
  * "A partir de" quando há preço por tamanho, ou quando o preço é do menor tamanho e há maiores (sob consulta).
+ * "preco_card_padrao": true mostra no card o preço da opção padrão (ex.: o conjunto das fotos), sem "a partir de".
  */
 function preco_vitrine(array $p): array
 {
+    if (!empty($p['preco_card_padrao'])) {
+        return ['valor' => (float) $p['preco'], 'a_partir' => false];
+    }
     $conhecidos = array_filter(precos_tamanho($p), fn($v) => $v !== null);
     if (count($conhecidos) > 1) {
         return ['valor' => min($conhecidos), 'a_partir' => true];
     }
     $g = grupo_tamanho($p);
-    if ($g && count($g['valores']) > 1) {
+    if ($g && $g['nome'] === 'Tamanho' && count($g['valores']) > 1) {
         $metros = array_map(fn($v) => (float) str_replace(',', '.', $v), $g['valores']);
         if ($metros[$g['padrao'] ?? 0] === min($metros)) {
             return ['valor' => (float) $p['preco'], 'a_partir' => true];
@@ -321,6 +334,12 @@ function ofertas(): array
 function pronta_entrega(array $p): bool
 {
     return ($p['entrega'] ?? 'pronta') === 'pronta';
+}
+
+/** Última unidade de um modelo que saiu de linha ("entrega": "unica"). */
+function peca_unica(array $p): bool
+{
+    return ($p['entrega'] ?? '') === 'unica';
 }
 
 /** Aviso sobre a origem da imagem (ambientações e fotos de estúdio geradas por IA). */
@@ -377,7 +396,7 @@ function descricao_produto(array $p): string
 {
     $v = preco_vitrine($p);
     $texto = $p['nome'] . '. ' . ($p['resumo'] ?? '') . ($v['a_partir'] ? ' A partir de R$ ' : ' R$ ') . preco($v['valor'])
-        . ' à vista, ' . texto_parcela($p, $v['valor']) . '. ' . (pronta_entrega($p) ? 'Pronta-entrega em até 48h.' : 'Sob encomenda.');
+        . ' à vista, ' . texto_parcela($p, $v['valor']) . '. ' . (pronta_entrega($p) ? 'Pronta-entrega em até 48h.' : (peca_unica($p) ? 'Peça única, última unidade.' : 'Sob encomenda.'));
     return mb_strlen($texto) <= 135 ? $texto . ' Peça pelo WhatsApp.' : $texto;
 }
 
